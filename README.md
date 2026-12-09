@@ -45,10 +45,10 @@ Longitudinal analysis of five rubric-based reward scores during GRPO fine-tuning
 
 ## Experimental workflow
 
-1. [`01a-helpsteer2-analysis-ipynb.ipynb`](<code files/01a-helpsteer2-analysis-ipynb.ipynb>) inspects HelpSteer2 and creates prompt-level train/evaluation splits.
-2. [`reward-model-training.ipynb`](<code files/reward-model-training.ipynb>) trains a ModernBERT-Large five-output regression reward model.
-3. [`02-grpo-training-ipynb.ipynb`](<code files/02-grpo-training-ipynb.ipynb>) fine-tunes Gemma-3-270M-IT with GRPO using the frozen reward model.
-4. [`grpo-analysis.ipynb`](<code files/grpo-analysis.ipynb>) analyzes checkpoint metrics and generated responses.
+1. [`01a-helpsteer2-analysis-ipynb.ipynb`](code%20files/01a-helpsteer2-analysis-ipynb.ipynb) inspects HelpSteer2 and creates prompt-level train/evaluation splits.
+2. [`reward-model-training.ipynb`](code%20files/reward-model-training.ipynb) trains a ModernBERT-Large five-output regression reward model.
+3. [`02-grpo-training-ipynb.ipynb`](code%20files/02-grpo-training-ipynb.ipynb) fine-tunes Gemma-3-270M-IT with GRPO using the frozen reward model.
+4. [`grpo-analysis.ipynb`](code%20files/grpo-analysis.ipynb) analyzes checkpoint metrics and generated responses.
 
 The model and dataset weights/files are not included. The notebooks refer to their original Kaggle/Hugging Face paths and require the relevant dependencies and access. The analysis notebook expects the two merged CSV files at the paths set in its configuration cell; update those paths when running elsewhere.
 
