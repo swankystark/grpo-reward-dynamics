@@ -1,0 +1,22 @@
+# Model weights, optimizer states, and checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+
+# Dataset exports (the merged CSV evidence is intentionally retained)
+*.parquet
+
+# Duplicate curated copy of the same large project artifacts
+paper_bundle_verified/
+
+# Python/Jupyter transient files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local credentials/configuration
+.env
+.env.*
+!.env.example
