@@ -1,6 +1,6 @@
 # Reward Dynamics in Multi-Objective GRPO
 
-Longitudinal analysis of five rubric-based reward scores during GRPO fine-tuning of Gemma-3-270M-IT. This repository contains the notebooks, merged metrics, selected analysis tables, and figures from one historical training run.
+Longitudinal analysis of five rubric-based reward scores during GRPO fine-tuning of Gemma-3-270M-IT. This repository contains results from an earlier historical run and a compact summary of three later, instrumented seed-tagged continuation runs. The existing A–G figures and tables describe the historical run only.
 
 ## Main findings
 
@@ -58,9 +58,25 @@ Each checkpoint has 100 evaluation rows, but these rows represent 50 unique prom
 
 `checkpoint_generations_merged.csv` contains prompt and generated-response text as well as reward scores. It is included to make the checkpoint-level analysis inspectable. The prompts come from the HelpSteer2-derived evaluation data; review the source data terms before reuse.
 
+## Three instrumented continuation runs
+
+Three later runs (`seed_1`, `seed_2`, and `seed_3`) are recorded in the local `Desktop/seeds` archives. Each archive includes checkpoint evaluation, rollout, step-metric, learning-signal, and prompt-trajectory Parquet files, plus the exact code snapshot and a final model/trainer checkpoint. The full ZIP archives are about 1.36 GB each and are not included in this GitHub repository; they contain model and optimizer checkpoints. The compact, text-free evaluation summary is [`tables/instrumented_seed_checkpoint_summary.csv`](tables/instrumented_seed_checkpoint_summary.csv), and the chart below is generated from that summary.
+
+Each run evaluated a common fixed sample of 100 unique prompts at baseline and checkpoints 100 through 1,500 (16 evaluation points, 1,600 prompt-checkpoint rows per seed). The mean reward scores rose from baseline to step 1,500 in all three runs. These are continuation runs, not three independent scratch-start replications: seeds 1 and 2 resumed from checkpoint 1,300; seed 3 resumed from checkpoint 600. The training script snapshot also changed between seeds, although the instrumentation code hash and reward-model hash match across all three archives. Interpret cross-seed differences with those qualifications.
+
+![Five rubric scores across three instrumented continuation runs](figures/instrumented_seed_reward_trajectories.svg)
+
+| Seed | Resume checkpoint | Helpfulness | Correctness | Coherence | Complexity | Verbosity | Scalar reward |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,300 | 2.831 → 3.155 | 2.937 → 3.274 | 3.623 → 3.711 | 1.617 → 1.885 | 1.919 → 2.152 | 12.927 → 14.177 |
+| 2 | 1,300 | 2.804 → 3.179 | 2.909 → 3.298 | 3.618 → 3.718 | 1.594 → 1.904 | 1.899 → 2.169 | 12.825 → 14.268 |
+| 3 | 600 | 2.833 → 3.161 | 2.939 → 3.280 | 3.629 → 3.713 | 1.618 → 1.890 | 1.919 → 2.156 | 12.937 → 14.199 |
+
+Values show mean predicted reward at baseline → step 1,500 on the fixed 100-prompt evaluation sample. They are descriptive reward-model outputs, not human evaluation or causal attribution of each rubric's effect on policy updates. The repeated sample supports within-run checkpoint comparisons; it does not make the runs fully controlled replications because their resume points and training-script snapshots differ.
+
 ## Important limits
 
-- This is a single-seed historical run. It does not establish multi-seed robustness.
+- The historical 45-checkpoint analysis is one run and is not a multi-seed analysis. The three later seed-tagged continuation runs provide additional evidence, but do not establish clean multi-seed robustness because the starting checkpoints and training-script snapshots differ.
 - Reward-score correlations and derived contribution shares are not causal or gradient-level attribution of each rubric's influence on policy updates.
 - The contribution shares describe the five predicted scores' relative values under the logged scalar aggregation.
 - PC1 explains a large share of variance throughout training; it falls slightly from early to late rather than showing an increasing collapse.
@@ -75,7 +91,7 @@ Each checkpoint has 100 evaluation rows, but these rows represent 50 unique prom
 - `tables/`: selected A–G result tables; incomplete Pareto and misleading duplicated-prompt exports are omitted.
 - `step_metrics_merged.csv`: 45 rows of checkpoint-level training and evaluation metrics.
 - `checkpoint_generations_merged.csv`: 4,500 checkpoint evaluation rows with text and reward scores.
-- `GRPO_Algorithm_Discovery_Instrumentation_Specification.md` and `figures/instrumented_grpo/`: proposed instrumentation materials. This follow-up experiment is not reported as completed work.
+- `GRPO_Algorithm_Discovery_Instrumentation_Specification.md` and `figures/instrumented_grpo/`: the implementation and validation documents describe the instrumented experiment setup. Three later continuation runs were executed and are summarized above; their exact run-specific code and full checkpoints are in the local seed archives and are not included here.
 
 ## License and third-party materials
 
