@@ -47,8 +47,9 @@ Longitudinal analysis of five rubric-based reward scores during GRPO fine-tuning
 
 1. [`01a-helpsteer2-analysis-ipynb.ipynb`](code%20files/01a-helpsteer2-analysis-ipynb.ipynb) inspects HelpSteer2 and creates prompt-level train/evaluation splits.
 2. [`reward-model-training.ipynb`](code%20files/reward-model-training.ipynb) trains a ModernBERT-Large five-output regression reward model.
-3. [`02-grpo-training-ipynb.ipynb`](code%20files/02-grpo-training-ipynb.ipynb) fine-tunes Gemma-3-270M-IT with GRPO using the frozen reward model.
-4. [`grpo-analysis.ipynb`](code%20files/grpo-analysis.ipynb) analyzes checkpoint metrics and generated responses.
+3. [`02a-grpo-training-historical.ipynb`](code%20files/02a-grpo-training-historical.ipynb) contains the earlier GRPO training workflow associated with the historical 45-checkpoint analysis.
+4. [`02b-grpo-training-instrumented-seeds.ipynb`](code%20files/02b-grpo-training-instrumented-seeds.ipynb) contains the configurable instrumented GRPO implementation used for the three seed-tagged continuation runs. It records rollouts, learning signals, and checkpoint evaluations. The run-specific source snapshots are preserved in the local seed archives; see the caveats above.
+5. [`grpo-analysis.ipynb`](code%20files/grpo-analysis.ipynb) analyzes checkpoint metrics and generated responses from the historical run.
 
 The model and dataset weights/files are not included. The notebooks refer to their original Kaggle/Hugging Face paths and require the relevant dependencies and access. The analysis notebook expects the two merged CSV files at the paths set in its configuration cell; update those paths when running elsewhere.
 
@@ -86,7 +87,7 @@ Values show mean predicted reward at baseline → step 1,500 on the fixed 100-pr
 
 ## Repository contents
 
-- `code files/`: the four experiment and analysis notebooks.
+- `code files/`: experiment and analysis notebooks, with historical and instrumented GRPO workflows clearly distinguished by filename.
 - `figures/`: selected plots corresponding to the retained tables.
 - `tables/`: selected A–G result tables; incomplete Pareto and misleading duplicated-prompt exports are omitted.
 - `step_metrics_merged.csv`: 45 rows of checkpoint-level training and evaluation metrics.
